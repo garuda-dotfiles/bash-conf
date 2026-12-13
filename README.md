@@ -22,6 +22,8 @@ exec bash
 
 1. Returns early for non-interactive shells.
 2. Sources Garuda's defaults: eza / bat / ugrep aliases, pacman helpers (`upd`, `cleanup`, `rip`, ...).
+   `PROMPT_COMMAND`, `PS0` and the `DEBUG` trap are saved before and restored after, so starship's
+   hooks are dropped whatever they are named.
 3. Overrides:
 
 | Override | Value |
@@ -37,4 +39,5 @@ exec bash
 | nvm | Loads `~/.nvm/nvm.sh` and its completion |
 | ssh-agent | Starts one when none runs and adds `~/.ssh/github/phamnam2003` |
 
-To use the starship prompt again, remove the "Prompt" block in `.bashrc`.
+To use the starship prompt again, keep only the `source` line of the Garuda block in `.bashrc` (remove the
+save/restore lines around it) and remove the `PS1` / `PS2` lines.

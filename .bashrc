@@ -3,16 +3,18 @@
 
 # Garuda defaults (package garuda-bash-config): starship prompt, eza/bat aliases,
 # pacman helpers. They follow system updates; everything below overrides them.
+# The prompt hooks are saved before and restored after, which drops whatever
+# starship installs without depending on its internal function names.
+_pc=("${PROMPT_COMMAND[@]}") _ps0=${PS0-} _dbg=$(trap -p DEBUG)
 [ -f /usr/share/garuda/garuda-bash-config/bashrc ] && source /usr/share/garuda/garuda-bash-config/bashrc
+PROMPT_COMMAND=("${_pc[@]}") PS0=$_ps0
+trap - DEBUG
+eval "$_dbg"
+unset _pc _ps0 _dbg
 
 # -- Overrides below this line --
 
 # Prompt: plain [user@host dir]$ instead of the starship prompt loaded by Garuda
-if declare -F starship_precmd >/dev/null; then
-  PROMPT_COMMAND=${PROMPT_COMMAND//starship_precmd;/}
-  PROMPT_COMMAND=${PROMPT_COMMAND//starship_precmd/}
-  trap - DEBUG
-fi
 PS1='[\u@\h \W]\$ '
 PS2='> '
 
